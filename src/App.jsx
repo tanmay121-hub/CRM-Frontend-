@@ -11,6 +11,14 @@ const App = () => {
         path="/employees"
         element={
           <ProtectedRoute>
+            <Login />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/employees/add"
+        element={
+          <ProtectedRoute>
             <Employee />
           </ProtectedRoute>
         }

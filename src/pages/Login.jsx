@@ -11,12 +11,12 @@ const Login = () => {
     e.preventDefault();
     const authHeader = "Basic " + btoa(username + ":" + password);
     try {
-      const response = await api.get("/admin", {
+      const response = await api.get("/admin/employees", {
         headers: { Authorization: authHeader },
       });
       console.log(response);
       loginBasicAuth(username, password);
-      // navigate("/dashboard");
+      navigate("/employees/add");
     } catch (error) {
       console.log(error);
       alert("Invalid Credentials");
