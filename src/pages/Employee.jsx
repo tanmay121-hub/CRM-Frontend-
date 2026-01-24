@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { createEmployee } from "../api/createEmployee";
+import { createEmployee } from "../api/employees/createEmployee";
 
 const Employee = () => {
   const [form, setForm] = useState({
@@ -27,10 +27,7 @@ const Employee = () => {
     e.preventDefault();
 
     try {
-      console.log("Submitting form data:", form);
-
       const response = await createEmployee(form);
-      console.log("Server Response:", response);
       alert("Success! Employee Created.");
       setForm({
         name: "",
@@ -46,16 +43,6 @@ const Employee = () => {
       });
     } catch (error) {
       console.error("Error creating employee:", error);
-
-      if (error.response) {
-        alert(
-          `Failed: ${error.response.status} - ${error.response.data.message || "Unknown Error"}`,
-        );
-      } else if (error.request) {
-        alert("Network Error: Could not connect to server.");
-      } else {
-        alert("Error: " + error.message);
-      }
     }
   };
 
